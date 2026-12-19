@@ -1,0 +1,1 @@
+{"description":"BillSetu — GST bill desk for small Indian shops (prep prototype, synthetic samples)","name":"billsetu-vibecoding","private":true,"scripts":{"test":"node --test tests/engine.test.js"},"version":"0.1.0"}

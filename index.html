@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillSetu — GST bill desk for small shops</title>
+<meta name="description" content="Paste a bill, check GSTIN, CGST/SGST vs IGST split, totals and duplicates in seconds. Prep prototype with synthetic samples.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" fill="#14663f"/><path d="M8 7h8M8 11h8M8 15h5" stroke="#faf6ee" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div>
+        <h1>BillSetu</h1>
+        <p class="tagline">GST bill desk — chhoti dukaan, saaf hisab</p>
+      </div>
+    </div>
+    <p class="prep-tag">Prep prototype · sample bills are synthetic (nakli data, sirf demo ke liye)</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="step1">
+    <h2 id="step1"><span class="step">1</span> Bill ki details</h2>
+    <div class="grid">
+      <label>Seller ka state (bechne wala)
+        <select id="sellerState"></select>
+      </label>
+      <label>Seller GSTIN
+        <input id="sellerGSTIN" inputmode="text" autocomplete="off" placeholder="27AAKCS4821P1ZQ">
+        <small class="hint" id="sellerGSTINHint"></small>
+      </label>
+      <label>Buyer GSTIN (kharidne wala)
+        <input id="buyerGSTIN" inputmode="text" autocomplete="off" placeholder="27BBMPR7392K1ZP">
+        <small class="hint" id="buyerGSTINHint"></small>
+      </label>
+      <label>Invoice number
+        <input id="invoiceNo" autocomplete="off" placeholder="INV-101">
+      </label>
+      <label>Bill ki date
+        <input id="billDate" type="date">
+      </label>
+      <label>Bill par likha total (₹)
+        <input id="declaredTotal" inputmode="decimal" placeholder="4410">
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="step2">
+    <h2 id="step2"><span class="step">2</span> Bill lines paste karo</h2>
+    <p class="hint">Har line: <code>Item, HSN, Qty, Rate, GST%</code> — comma ya <code>|</code> dono chalega.</p>
+    <textarea id="billLines" rows="6" spellcheck="false" placeholder="Atta 10kg, 1101, 10, 400, 5"></textarea>
+    <div class="samples">
+      <span>Synthetic sample bill bharo:</span>
+      <button type="button" class="chip" data-sample="intra">Maharashtra ke andar (CGST+SGST)</button>
+      <button type="button" class="chip" data-sample="inter">Karnataka bheja (IGST)</button>
+      <button type="button" class="chip" data-sample="gadbad">Gadbad wala bill</button>
+    </div>
+    <button type="button" id="checkBtn" class="primary">Hisab check karo</button>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="step3">
+    <h2 id="step3"><span class="step">3</span> Sab bills — duplicate check + accountant export</h2>
+    <p class="hint">Check kiya hua bill list me jodo. Same GSTIN + invoice number dobara aaya to laal nishan lagega.</p>
+    <button type="button" id="addBtn" class="secondary" disabled>Ye bill list me jodo</button>
+    <div id="billList"></div>
+    <button type="button" id="csvBtn" class="primary">CSV download karo (accountant / Tally)</button>
+  </section>
+
+  <section class="card roadmap">
+    <h2>Aage kya aayega (roadmap)</h2>
+    <p>Ye prep prototype structured input + deterministic GST rule engine par chalta hai — koi nakli AI/OCR claim nahi.
+    Competition window me fresh repo me dobara banega, tab bill photo se OCR/LLM extraction judega.
+    Abhi ka kaam: GSTIN checksum, CGST/SGST vs IGST split, total milan, duplicate pakadna, HSN summary, CSV export.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>BillSetu prep prototype — concept validation only, rebuilt fresh in-window for the AI Vibecoding Hackathon 2027. All sample data is synthetic.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

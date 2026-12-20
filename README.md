@@ -1,5 +1,7 @@
 # BillSetu — GST bill desk for small shops (prep prototype)
 
+**Live demo:** https://billsetu-vibecoding.vercel.app
+
 Paste bill lines, get a clear theek/gadbad answer in seconds: GSTIN format +
 checksum validation, CGST/SGST vs IGST split by state code, total
 reconciliation against the printed bill total, duplicate invoice detection,

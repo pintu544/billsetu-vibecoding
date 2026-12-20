@@ -1,6 +1,6 @@
 # BillSetu — TASKS
 
-- [x] Verify deploy account is personal Vercel (8709793486jio-5691), not company
+- [x] Verify deploy account is personal Vercel (personal account), not company
 - [x] SPEC.md / DESIGN.md / TASKS.md (audience-first, prep disclosure)
 - [x] engine.js: GSTIN validate (format + mod-36 checksum), state table
 - [x] engine.js: line parsing, invoice compute (CGST/SGST vs IGST), paise rounding
